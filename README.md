@@ -10,6 +10,23 @@ Moot is a structured debate forum built with Flask, SQLite, vanilla ES6 JavaScri
 - **Nested thread explorer**: Clicking any reply opens the full thread modal where participants can add nested **Evidence**, **Support**, or **Rebuttal** replies.
 - **Themes & accounts**: Includes a persistent dark/light theme switcher, session-based login and registration (with a one-click test user autofill on the login dialog), and a user profile activity feed.
 
+## Screenshots
+
+### Browse topics
+![Browse topics page](docs/screenshots/topics-desktop.png)
+
+### Topic claims and relationships
+![Topic page with Opposed and Equivalent linked claims](docs/screenshots/topic-claims.png)
+
+### Claim view (light theme)
+![Three-column claim view in light theme](docs/screenshots/claim-columns-light.png)
+
+### Nested thread view and reply input
+![Nested reply thread modal with open inline composer](docs/screenshots/thread-nested-composer.png)
+
+### Mobile responsive layout
+<img src="docs/screenshots/topics-mobile.png" alt="Mobile responsive topic page" width="320">
+
 ## Project structure
 
 ```text
@@ -68,4 +85,4 @@ moot/
    flask --app app run --debug
    ```
 
-   Then open `http://127.0.0.1:5000` in your browser. If you have test data loaded, click **Login/Register** and use **Fill Test User** to try posting claims and replies right away.
+   Then open `http://127.0.0.1:5000` in your browser. If you have test data loaded, click **Login/Register** and use **Autofill Test User** to try posting claims and replies right away.
