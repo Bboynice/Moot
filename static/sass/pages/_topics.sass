@@ -1,0 +1,124 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.topics-container
+  +flex-center(column)
+  width: 100%
+  height: auto
+  background-color: transparent
+  gap: 20px
+  max-width: 1920px
+  margin: 0 auto 
+
+  .topic-header
+    width: 100%
+    +flex-center(row)
+    justify-content: space-between
+    gap: 15px
+    flex-wrap: wrap
+    h2
+      font-size: $font-lg
+
+    .topic-search-form
+      flex: 1 1 240px
+      max-width: 360px
+      margin-left: auto
+
+      .topic-search-input
+        width: 100%
+        box-sizing: border-box
+        background-color: $bg-surface
+        color: $text-primary
+        border: $border-stack
+        border-radius: $radius-md
+        padding: 10px 15px
+        outline: none
+        +hover-transition(all, 0.3s, ease-in-out)
+
+        &:focus
+          border-color: $text-muted
+
+    .add-topic-button
+      +flex-center(row)
+      border: none
+      outline: none
+      background-color: $text-primary
+      color: $bg-canvas
+      padding: 10px 20px
+      border-radius: $radius-sm
+      +hover-transition(all, 0.3s, ease-in-out)
+      cursor: pointer
+      &:hover
+        opacity: 0.8
+
+
+
+  
+
+.topic-grid
+  display: grid 
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))
+  gap: 20px
+  position: relative
+  width: 100%
+  height: auto
+  background-color: transparent
+
+  .topic-card
+    position: relative
+    cursor: pointer
+    +flex-center(column)
+    justify-content: flex-start
+    width: 100%
+    min-height: 150px
+    background-color: $bg-surface
+    border: $border-stack
+    overflow: hidden
+    border-radius: $radius-lg
+    color: $text-primary
+    +hover-transition(all, 0.3s, ease-in-out)
+    &:hover
+      background-color: $button-hover
+    
+    .card-banner
+      width: 100%
+      height: 140px
+      object-fit: cover
+      margin-bottom: 10px
+      border-radius: $radius-lg $radius-lg 0 0 
+      +respond-to($mobile-point)
+        display: none
+
+    .card-header
+      width: 100%
+      height: auto
+      padding: 10px
+      flex: 1 0 auto
+      .header-topic
+        width: 100%
+        height: auto
+        a
+          color: inherit
+          text-decoration: none
+          &::after
+            content: ""
+            position: absolute
+            inset:0
+            z-index:1
+
+
+    .card-footer
+      width: 100%
+      height: auto
+      padding: 0 10px 10px 10px
+      gap: 10px
+      flex: 1 0 auto
+      .footer-metadata
+        +flex-center(row)
+        justify-content: space-between
+        width: 100%
+      .footer-metrics
+        +flex-center(row)
+        justify-content: flex-end
+        width: 100%
+        margin-top: 10px

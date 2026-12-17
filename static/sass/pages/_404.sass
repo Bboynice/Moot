@@ -1,0 +1,38 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.error-container
+  +flex-center(column)
+  width: 100%
+  flex: 1
+  gap: 15px
+
+  .error-header
+    +flex-center(row)
+    width: 100%
+    gap: 5px
+    text-align: center
+    align-items: baseline
+    +respond-to($mobile-point)
+      flex-direction: column
+      align-items: center
+    h1, h3
+      margin: 0
+      line-height: 1
+
+    h1
+      color: $color-opose
+
+  .error-page-button
+    cursor: pointer
+    text-decoration: underline
+    color: $text-primary
+    font-weight: bold
+  .claim-grid
+    grid-template-columns: 1fr 1fr
+    +respond-to($mobile-point)
+      grid-template-columns: 1fr
+          
+
+  
+        

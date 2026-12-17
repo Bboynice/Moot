@@ -1,0 +1,59 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+#main-header
+  +flex-center(row)
+  width: 100%
+  height: auto
+  background-color: $bg-surface
+  position: sticky
+  top: 0
+  z-index: 1000
+  padding: 20px 40px
+  font-size: $font-base
+  border-bottom: $border-stack
+
+  +respond-to($tablet-point)
+    padding: 15px 20px
+
+  +respond-to($mobile-point)
+    padding: 10px
+    flex-direction: column
+    gap: 10px
+    button
+      width: 100%
+
+  .main-nav
+    width: 100%
+    +flex-center(row)
+    justify-content: space-between
+    +respond-to($mobile-point)
+      flex-direction: column
+      gap: 15px
+
+
+  .nav-list
+    +flex-center(row)
+    list-style-type: none
+    gap: 20px
+    +respond-to($mobile-point)
+      flex-direction: column
+    .nav-link
+      text-decoration: none
+      color: $text-primary
+      +sliding-btn($text-primary, 2px, 0.5s)
+    a
+      background: none
+      border: none
+      cursor: pointer
+      color: $text-muted
+      font-size: $font-sm
+      
+
+    #open-auth-modal-btn, #logout-btn
+      background: none
+      border: none
+      cursor: pointer
+      color: $text-muted
+      font-size: $font-sm
+      +sliding-btn($color-primary, 2px, 0.5s)

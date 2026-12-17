@@ -1,0 +1,12 @@
+<div id="popup-container" class="popup-container" role="status" aria-live="polite">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages%}
+      {% for category, message in messages %}
+        <div class="popup-toast type-{{category}}">
+          <span class="popup-message">{{ message }}</span>
+          <button type="button" class="popup-close-button" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>

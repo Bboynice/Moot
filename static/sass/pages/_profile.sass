@@ -1,0 +1,113 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+
+.account-container
+  +flex-center(column)
+  gap: 15px
+  .account-metadata
+    +flex-center(column)
+    align-items: flex-start
+    width: 100%
+    color: $text-primary
+    background-color: $bg-surface
+    border: $border-stack
+    border-radius: $radius-sm
+    padding: 15px 20px 
+
+  .account-statistic
+    +flex-center(row)
+    width: 100%
+    gap: 15px
+
+    +respond-to($mobile-point)
+      display: none
+    
+
+    .statistic
+      +flex-center(row)
+      align-items: baseline
+      width: 100%
+      padding: 15px 20px 
+      gap: 2px
+      color: $text-primary
+      background-color: $bg-surface
+      border: $border-stack
+      border-radius: $radius-sm
+      font-size: $font-md
+
+      h2 
+        margin: 0
+        line-height: 1
+
+      &.topics h2
+        color: $color-secondary
+      &.claims h2
+        color: $color-primary
+      &.replies h2
+        color: $color-opose
+
+  .account-activity-feed
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    width: 100%
+    gap: 15px
+    +respond-to($tablet-point)
+      grid-template-columns: 1fr
+    +respond-to($mobile-point)
+      grid-template-columns: 1fr
+    .feed
+      +flex-center(column)
+      justify-content: start
+      width: 100%
+      min-height: auto
+      max-height: calc(100vh - 285px)
+      overflow-y: auto 
+      padding: 15px 20px 
+      gap: 5px
+      color: $text-primary
+      background-color: $bg-surface
+      border: $border-stack
+      border-radius: $radius-sm
+      font-size: $font-md
+
+      &.topics .feed-mobile-header h2
+          color: $color-secondary
+      &.claims .feed-mobile-header h2
+        color: $color-primary
+      &.replies .feed-mobile-header h2
+        color: $color-opose
+
+      .feed-mobile-header
+        display: none
+        +respond-to($mobile-point)
+          +flex-center(row)
+          gap: 5px
+        
+        h2 
+          margin: 0
+          line-height: 1
+
+        
+
+      .feed-card
+        width: 100%
+        height: auto
+        background-color: $bg-canvas
+        border: $border-stack
+        border-radius: $radius-md
+        padding: 5px 10px
+        text-decoration: none
+        color: $text-primary
+        flex-shrink: 0
+        +hover-transition(all, 0.3s, ease-in-out)
+
+        &:hover 
+          background-color: color-mix(in srgb, $border-color 50%, transparent)
+
+        .card-header
+          width: 100%
+        .card-meta
+          +flex-center(row)
+          justify-content: space-between
+          width: 100%

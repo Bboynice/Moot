@@ -1,0 +1,506 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.modal
+  position: fixed
+  width: 90%
+  max-width: 1400px
+  min-width: 320px
+  top: 50%
+  left: 50%
+  transform: translate(-50%, -50%)
+  z-index: 999
+  padding: 20px 10px
+  background-color: $bg-canvas
+  color: $text-primary
+  border: $border-stack
+  border-radius: $radius-lg
+  max-height: 90vh
+  overflow-y: auto
+
+  .chosen-relations, .relation-tag
+    +flex-center(row)
+    gap: 0
+    .remove-relation-btn
+      +flex-center(row)
+      position: relative
+      width: 20px
+      height: 20px
+      cursor: pointer
+      outline: none
+      border: none
+      border-radius: $radius-sm
+      background-color: transparent
+      color: $text-primary
+      +hover-transition(all, 0.3s, ease-in-out)
+      &::before, &::after
+        content: ''
+        position: absolute
+        width: 10px
+        height: 2px
+        background-color: $text-primary
+      &::before
+        transform: rotate(45deg)
+      &::after
+        transform: rotate(-45deg)
+      &:hover 
+        background-color: $button-hover
+
+  .modal-header
+    margin-bottom: 15px
+    font-size: $font-base
+
+  +respond-to($tablet-point)
+    min-width: auto
+  +respond-to($mobile-point)
+    min-width: auto
+    width: 95%
+    padding: 15px
+
+  .modal-close-button
+    +flex-center(row)
+    width: 20px
+    height: 20px
+    position: absolute
+    top: 10px
+    right: 10px
+    padding: 0
+    cursor: pointer
+    border: none
+    outline: none
+    background-color: transparent
+    border-radius: $radius-sm
+    z-index: 1000
+    +hover-transition(all, 0.3s, ease-in-out)
+    &::before, &::after
+      content: ''
+      position: absolute
+      width: 10px
+      height: 2px
+      background-color: $text-primary
+    &::before
+      transform: rotate(45deg)
+    &::after
+      transform: rotate(-45deg)
+    &:hover
+      background-color: $button-hover
+
+  .main-claim-display
+    width: 100%
+    +flex-center(column)
+    gap: 10px
+    border-bottom: $border-stack
+    margin-bottom: 10px
+    padding-bottom: 10px
+
+    .message-text
+      +flex-center(row)
+      width: 100%
+      justify-content: flex-start
+      font-size: $font-md
+      color: $text-primary
+    .message-meta
+      +flex-center(row)
+      justify-content: space-between
+      width: 100%
+      font-size: $font-sm
+      color: $text-muted
+  #modal-thread-content
+    gap: 10px
+    width: 100%
+    +flex-center(column)
+    align-items: stretch
+
+  .thread-composer
+    +flex-center(column)
+    width: 100%
+    gap: 10px
+    z-index: 3
+    
+
+    
+
+    #replying-indicator 
+      display: flex
+      position: relative
+      flex-direction: row
+      justify-content: flex-end
+      align-items: center
+      width: 100%
+      min-height: 24px
+      margin-bottom: 5px
+      border: none
+      background: transparent
+      font-size: $font-sm
+      color: $text-muted
+
+    p
+      position: absolute
+      left: 50%
+      transform: translateX(-50%)
+      margin: 0
+      max-width: calc(100% - 50px)
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+      text-align: center
+
+    #cancel-nested-reply
+      +flex-center(row)
+      margin-left: auto
+      flex: 0 0 20px
+      width: 20px
+      height: 20px
+      position: relative
+      cursor: pointer
+      border: none
+      outline: none
+      background-color: transparent
+      border-radius: $radius-sm
+      z-index: 4
+      +hover-transition(all, 0.3s, ease-in-out)
+      &::before, &::after
+        content: ''
+        position: absolute
+        width: 10px
+        height: 2px
+        background-color: $text-primary
+      &::before
+        transform: rotate(45deg)
+      &::after
+        transform: rotate(-45deg)
+      &:hover
+        background-color: $button-hover
+    
+    .composer-textarea,
+    .composer-dropdown,
+    .composer-button
+      position: relative
+      z-index: 3
+      width: 100%
+      box-sizing: border-box
+      background-color: $bg-surface
+      color: $text-primary
+      border: $border-stack
+      border-radius: $radius-md
+      padding: 10px 15px
+      outline: none
+      +hover-transition(all, 0.3s, ease-in-out)
+
+      &:focus
+        border-color: $text-muted
+
+    .composer-textarea
+      resize: vertical
+      min-height: 20px
+      overflow: auto
+
+    .composer-dropdown
+      appearance: none
+      -webkit-appearance: none
+      cursor: pointer
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8.45 12.14'%3e%3cpath fill='%23888888' d='M4.17,0c.51-.03.73.23,1.06.54.85.8,1.67,1.64,2.5,2.46.23.23.6.5.69.82.19.7-.58,1.38-1.26,1.12-.26-.1-.53-.41-.74-.6-.73-.71-1.43-1.45-2.16-2.16l-.04-.02-.04.02-2.63,2.59c-.66.55-1.62.02-1.55-.82.02-.29.27-.52.46-.71C1.47,2.25,2.49,1.27,3.5.27,3.69.12,3.93.02,4.17,0ZM.76,7.14c.29-.04.53.03.76.21l2.68,2.64.04-.02c.59-.58,1.17-1.18,1.76-1.76.27-.26.59-.62.87-.85.51-.42,1.29-.22,1.52.4s-.27.94-.64,1.3c-.84.83-1.67,1.67-2.53,2.49-.22.21-.41.48-.73.56-.34.09-.71.01-.98-.21L.23,8.64c-.5-.5-.13-1.41.53-1.5Z'/%3e%3c/svg%3e")
+      background-repeat: no-repeat
+      background-position: right 15px center
+      background-size: 8px
+      +hover-transition(all, 0.3s, ease-in-out)
+
+      &:hover
+        border-color: $text-muted
+
+    .composer-button
+      align-self: flex-end
+      width: auto
+      flex: 0 0 auto
+      padding: 10px 20px
+      background-color: $text-primary 
+      color: $bg-canvas
+      border: none
+      border-radius: $radius-sm
+      cursor: pointer
+      +hover-transition(opacity, 0.3s, ease-in-out)
+
+      &:hover
+        opacity: 0.85
+
+    label
+      align-self: flex-start
+      color: $text-muted
+      font-size: $font-sm
+      
+  .thread-replies-container
+    --tree-indent: 25px
+    --tree-gap: 12px
+    --card-min-width: 420px
+    width: 100%
+    min-width: 0
+    box-sizing: border-box
+    overflow-x: auto
+    padding-bottom: 10px
+
+    .no-replies
+      +flex-center(column)
+      background-color: $bg-surface
+      border: $border-stack
+      border-radius: $radius-lg
+      padding: 10px
+
+  .reply-tree,
+  .reply-children
+    +flex-center(column)
+    align-items: stretch
+    gap: var(--tree-gap)
+
+  .reply-tree
+    padding-left: var(--tree-indent)
+    min-width: min-content
+  .reply-children
+    position: relative
+    margin-top: var(--tree-gap)
+    margin-left: var(--tree-indent)
+    padding-left: var(--tree-indent)
+   
+  .reply-node
+    position: relative
+
+
+
+    > .thread-composer
+      margin-top: 10px
+      min-width: var(--card-min-width)
+      position: relative 
+      z-index: 5
+      background-color: color-mix(in srgb, $bg-surface 70%, transparent)
+      backdrop-filter: blur(10px)
+      -webkit-backdrop-filter: blur(10px)
+      border: $border-stack
+      border-radius: $radius-lg
+      padding: 15px
+      box-sizing: border-box
+      &:has(+ .reply-children)
+        &::before,
+        &::after
+          content: ""
+          position: absolute 
+          left: calc(var(--tree-indent))
+          width: 1px
+          background-color: $border-color
+          z-index: -1
+
+        &::before
+          top: -11px
+          height: 11px
+        &::after
+          top: 100%
+          height: var(--tree-gap)
+        
+
+  .reply-tree,
+  .reply-children
+    > .reply-node
+
+      &::before
+        content: ""
+        position: absolute
+        top: calc(-1 * var(--tree-gap) - 1px)
+        bottom: calc(-1 * var(--tree-gap))
+        left: calc(-1 * var(--tree-indent))
+        width: 1px
+        background-color: $border-color
+
+      &:last-child::before
+        display: none
+
+      &:last-child > .thread-message::before
+        content: ""
+        position: absolute
+        top: calc(-1 * var(--tree-gap) - 1px)
+        left: calc(-1 * var(--tree-indent))
+        height: calc(50% + var(--tree-gap) - 9px)
+        width: 1px
+        background-color: $border-color
+
+      > .thread-message::after
+        content: ""
+        position: absolute
+        top: calc(50% - 10px)
+        left: calc(-1 * var(--tree-indent))
+        width: var(--tree-indent)
+        height: 10px
+        box-sizing: border-box
+        border-left: $border-stack
+        border-bottom: $border-stack
+        border-bottom-left-radius: 10px
+
+  .reply-children > .reply-node:before
+    bottom: calc(-1 * var(--tree-gap) - 1px)
+  .reply-children > .reply-node:not(:last-child)::before
+    left: calc(-1 * var(--tree-indent) + 1px)
+
+
+  .reply-tree > .reply-node:first-child:not(:last-child)::before
+    top: 0
+    left: calc(-1 * var(--tree-indent))
+
+  .reply-tree > .reply-node > .thread-message::after
+    width: calc(var(--tree-indent) + 1px)
+    left: calc(-1 * var(--tree-indent) - 1px)
+
+  .reply-tree > .reply-node:last-child > .thread-message::before
+    left: calc(-1 * var(--tree-indent) - 1px)
+  
+
+  
+
+
+  .reply-tree > .reply-node:only-child
+    &::before, 
+    > .thread-message::before,
+    > .thread-message::after
+      display: none
+  
+  .reply-tree > .reply-node:first-child:not(:last-child)
+    
+    > .thread-message::before
+      content: ""
+      position: absolute
+      top: -2px
+      left: calc(-1 * var(--tree-indent) - 2px)
+      width: 4px
+      height: calc(50% + 12px)
+      background-color: $bg-canvas
+      z-index: 1
+
+    > .thread-message::after
+      content: ""
+      z-index: 2
+      position: absolute
+      top: 50%
+      left: calc(-1 * var(--tree-indent) - 1px)
+      width: calc(var(--tree-indent) + 1px)
+      height: 10px
+      box-sizing: border-box
+      border: none
+      border-top: $border-stack
+      border-left: $border-stack
+      border-top-left-radius: $radius-lg
+      border-bottom-left-radius: 0 
+
+    
+  .thread-message
+    width: 100%
+    min-width: var(--card-min-width)
+    box-sizing: border-box
+    +flex-center(column)
+    align-items: stretch
+    gap: 10px
+    margin: 0
+    background-color: $bg-surface
+    border: $border-stack
+    border-radius: $radius-md
+    padding: 15px
+    position: relative
+    
+    .message-content
+      +flex-center(row)
+      align-items: flex-start
+      width: 100%
+      justify-content: space-between
+      gap: 15px
+      color: $text-primary
+      .message-text
+        flex: 1 1 auto
+        min-width: 0
+        overflow-wrap: anywhere
+        word-break: break-word
+      .message-badge
+        flex-shrink: 0
+        white-space: nowrap
+        padding: 5px
+        border-radius: $radius-md
+        &.badge-supporting
+          color: var(--badge-supporting)
+          background-color: rgba($color-secondary, 0.1)
+        &.badge-clarification
+          color: var(--badge-clarification)
+          background-color: rgba($color-primary, 0.1)
+        &.badge-counterargument
+          color: var(--badge-counter)
+          background-color: rgba($color-opose, 0.1)
+
+        &.badge-evidence
+          color: var(--badge-evidence)
+          background-color: rgba($color-evidence, 0.1)
+          border: 1px solid rgba($color-evidence, 0.3)
+        &.badge-support
+          color: var(--badge-support)
+          background-color: rgba($color-support, 0.1)
+          border: 1px solid rgba($color-support, 0.3)
+        &.badge-rebuttal
+          color: var(--badge-rebuttal)
+          background-color: rgba($color-rebuttal, 0.1)
+          border: 1px solid rgba($color-rebuttal, 0.3)
+
+    .message-metadata
+      +flex-center(row)
+      width: 100%
+      justify-content: space-between
+      color: $text-muted
+
+      .nested-reply-button
+        +flex-center(row)
+        text-decoration: none
+        cursor: pointer
+        padding: 5px
+        border-radius: $radius-sm
+        color: $text-muted
+        +hover-transition(all, 0.3s, ease-in-out)
+        cursor: pointer
+        &:hover
+          background-color: $button-hover
+
+  +respond-to($tablet-point)
+    .thread-replies-container
+      --tree-indent: 20px
+      --tree-gap: 10px
+      --tree-join-y: 28px
+      --card-min-width: 320px
+  +respond-to($mobile-point)
+    .thread-replies-container
+      --tree-indent: 14px
+      --tree-gap: 10px
+      --tree-join-y: 25px
+      --card-min-width: 240px
+
+  .no-replies
+    +flex-center(row)
+    width: 100%
+
+.reply-node.is-focused > .thread-message
+  border-color: $color-primary
+
+.reply-node .replying-to
+  margin: 0 0 4px
+  font-size: $font-xs
+  color: $text-muted
+
+.reply-children.no-indent
+  margin-left: 0 !important
+  padding-left: 0 !important
+
+
+
+.main-claim-display .message-meta,
+.reply-node .meta-line
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+
+.reply-node:last-child > .thread-message:has(+ .reply-children.no-indent) > .message-content::before
+  content: ""
+  position: absolute
+  left: calc(-1 * var(--tree-indent))
+  top: calc(50% - 10px)
+  bottom: calc(-1 * var(--tree-gap) - 1px)
+  width: 1px
+  background-color: $border-color

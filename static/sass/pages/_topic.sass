@@ -1,0 +1,258 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+
+.topic-container
+  +flex-center(column)
+  width: 100%
+  max-width: 1000px
+  margin: 0 auto
+  padding: 0 15px
+  gap: 15px
+  height: auto
+  background-color: transparent
+  color: $text-primary
+
+  .container-topic-header
+    +flex-center(column)
+    width: 100%
+    gap: 10px
+    background-color: $bg-surface
+    border: $border-stack
+    border-radius: $radius-lg
+    padding: 10px 20px
+    min-width: 320px
+    +respond-to($mobile-point)
+      min-height: 140px
+      padding: 20px
+
+    .header-text
+      +flex-center(row)
+      justify-content: space-between
+      width: 100%
+      h1
+        font-weight: bold
+        flex: 1
+        min-width: 0
+      .add-claim-button
+        +flex-center(row)
+        flex-shrink: 0
+        white-space: nowrap
+        align-items: flex-start
+        border: none
+        outline: none
+        background-color: $text-primary
+        color: $bg-canvas
+        padding: 10px 20px
+        border-radius: $radius-md
+        +hover-transition(all, 0.3s, ease-in-out)
+        cursor: pointer
+        &:hover
+          opacity: 0.8
+    .header-metadata
+      +flex-center(row)
+      justify-content: space-between
+      width: 100%
+      p
+        color: $text-muted
+
+  .relationships
+    width: 100%
+    background-color: $bg-surface
+    border: $border-stack
+    border-radius: $radius-lg
+    padding: 10px 20px
+
+    summary 
+      cursor: pointer
+      color: $text-muted
+
+    ul
+      list-style: none
+      padding: 0
+      margin-top: 10px
+    .relationship
+      display: grid
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)
+      gap: 10px
+      align-items: center
+      padding: 6px 0
+      border-top: $border-stack
+      a
+        color: $text-primary
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+    
+    .relation-badge
+      padding: 2px 6px
+      border-radius: $radius-md
+      font-size: $font-sm
+    .type-opposed .relation-badge
+      color: var(--badge-counter)
+      background-color: rgba($color-opose, 0.1)
+    .type-equivalent .relation-badge
+      color: var(--badge-supporting)
+      background-color: rgba($color-secondary, 0.1)
+
+  .claim-cards
+    width: 100%
+    height: auto
+    gap: 15px
+    +flex-center(column)
+
+    .mainclaim-card
+      width: 100%
+      height: auto
+      font-size: $font-md
+      background-color: $bg-surface
+      border: $border-stack
+      border-radius: $radius-lg
+      gap: 20px
+      overflow: hidden
+      min-width: 320px
+      align-items: start
+      padding: 10px 20px
+      +respond-to($mobile-point)
+        min-height: 140px
+        padding: 20px
+
+    .subclaim-container
+      width: calc(100% - 40px)
+      height: auto
+      font-size: $font-sm
+      +flex-center(column)
+      margin-left: 40px
+      padding-left: 30px
+      gap: 15px
+      position: relative
+
+      .subclaim-card
+        position: relative
+        width: 100%
+        height: auto
+        background-color: $bg-surface
+        border: $border-stack
+        border-radius: $radius-lg
+        gap: 10px
+        min-width: 320px
+        align-items: start
+        padding: 10px 20px
+        +hover-transition(all, 0.3s, ease-in-out)
+        +respond-to($mobile-point)
+          padding: 20px
+
+        &::before
+          content: ""
+          position: absolute
+          border-left: $border-stack
+          left: -30px
+          top: -17px
+          height: calc(100% + 17px)
+          z-index: -2
+        &::after
+          content: ""
+          position: absolute
+          border-left: $border-stack
+          border-bottom: $border-stack
+          border-bottom-left-radius: $radius-lg
+          top: -17px
+          height: calc(50% + 17px)
+          left: -30px
+          width: 28px
+          z-index: -1
+
+        &:last-child::before
+          display: none
+          
+        &:last-child::after
+          top: -17px
+          height: calc(50% + 17px)
+
+        .card-title
+          display: flex
+          align-items: center
+          gap: 5px
+          width: 100%
+          white-space: nowrap
+          overflow: hidden
+          text-overflow: ellipsis
+
+      .type-opposed
+        &:hover
+          border-color: $color-opose
+          
+        .relation-badge
+          color: var(--badge-counter)
+          background-color: rgba($color-opose, 0.1)
+          padding: 5px
+          border-radius: $radius-md
+      .type-equivalent
+        &:hover
+          border-color: $color-secondary
+
+        .relation-badge
+          color: var(--badge-supporting)
+          background-color: rgba($color-secondary, 0.1)
+          padding: 5px
+          border-radius: $radius-md
+
+    .zero-claims
+      width: 80%
+      height: auto
+      padding: 20px
+      +flex-center(column)
+      background-color: $bg-surface
+      border: $border-stack
+      border-radius: $radius-lg
+      
+
+
+
+  .card-title
+    width: 100%
+    a
+      text-decoration: none
+  
+      color: $text-primary
+
+  .card-meta
+    width: 100%
+    +flex-center(row)
+    justify-content: space-between
+    color: $text-muted
+    .meta-container
+      display: flex
+      flex-wrap: wrap
+      width: 100%
+      gap: 5px 15px
+      
+      p
+        margin: 0
+        position: relative
+        &:first-child::after
+          content: ""
+          position: absolute
+          right: -8px
+          top: 50%
+          transform: translateY(-50%)
+          width: 1px
+          height: 20px
+          background-color: $text-muted
+          +respond-to($mobile-point)
+            display: none
+        
+    .meta-button
+      white-space: nowrap
+      text-decoration: none
+      cursor: pointer
+      padding: 5px
+      outline: none
+      border: none
+      background-color: transparent
+      border-radius: $radius-sm
+      color: $text-muted
+      +hover-transition(all, 0.3s, ease-in-out)
+      &:hover
+        background-color: $button-hover
+        color: $text-primary

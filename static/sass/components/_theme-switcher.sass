@@ -1,0 +1,60 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.theme-switcher-button 
+  +flex-center(row)
+  gap: 4px
+  width: auto
+  height: auto
+  border-radius: $radius-lg
+  border: $border-stack
+  background-color: $bg-surface
+  color: $text-primary
+  padding: 4px
+  +hover-transition(background-color, 0.15s, ease-in-out)
+
+  +respond-to($mobile-point)
+    display: none
+
+  .theme-icon
+    +flex-center(row)
+    width: 24px
+    height: 24px
+    border-radius: $radius-full
+    outline: none 
+    border: none
+    background-color: transparent
+    color: inherit
+    cursor: pointer
+    font-size: $font-md
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out
+
+    svg
+      opacity: 0.5
+      +hover-transition(all, 0.3s, ease-in-out)
+
+    &:hover
+      background-color: $button-hover
+      svg
+        opacity: 0.8
+
+.theme-switcher-button #theme-dark-button
+  background-color: $text-primary
+  color: $bg-canvas
+  border-radius: $radius-full
+  svg
+    opacity: 1.0
+
+[data-theme="light"] .theme-switcher-button
+  #theme-dark-button
+    background-color: transparent
+    color: inherit
+    svg
+      opacity: 0.4
+
+  #theme-light-button
+    background-color: $text-primary
+    color: $bg-canvas
+    border-radius: $radius-full
+    svg
+      opacity: 1.0

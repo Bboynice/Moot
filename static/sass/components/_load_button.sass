@@ -1,0 +1,14 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.load-more-container
+    +flex-center(column)
+    width: 100%
+    .load-more-button
+      text-decoration: none
+      background-color: transparent
+      outline: none
+      border: none
+      color: $text-primary
+      +sliding-btn($text-primary, 2px, 0.5s)
+      margin-top: 10px

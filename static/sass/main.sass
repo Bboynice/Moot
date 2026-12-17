@@ -1,0 +1,104 @@
+@use 'variables' as *
+@use 'mixins' as *
+@use 'components/header' as *
+@use 'components/modals' as *
+@use 'components/popup' as *
+@use 'components/load_button' as *
+@use 'components/theme-switcher' as *
+@use 'pages/topics' as *
+@use 'pages/404' as *
+@use 'components/auth' as *
+@use 'pages/topic' as *
+@use 'pages/claim' as *
+@use 'pages/profile' as *
+
+*
+  box-sizing: border-box
+  margin: 0
+  padding: 0
+  
+
+body 
+  font: 100% $font-stack
+  color: $text-primary
+  background-color: $bg-canvas
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+  margin: 0
+  padding: 0
+
+main
+  display: flex
+  flex-direction: column
+  flex: 1
+  height: auto
+  width: 100%
+  padding: 20px 40px
+
+  +respond-to($tablet-point)
+    padding: 15px 20px
+
+  +respond-to($mobile-point)
+    padding: 10px
+  
+button:disabled
+  opacity: 0.6
+  cursor: not-allowed
+  
+:where(.reply-counter, .reply-button, .nested-reply-button, .meta-button, #cancel-nested-reply)
+  background: none
+  border: none
+  padding: 0
+  font: inherit
+  color: inherit
+  cursor: pointer
+
+:where(.reply-counter, .reply-button, .nested-reply-button, .meta-button, #cancel-nested-reply):focus-visible
+  outline: 2px solid $color-primary
+  outline-offset: 2px
+
+.visually-hidden
+  position: absolute !important
+  width: 1px !important
+  height: 1px !important
+  padding: 0 !important
+  margin: -1px !important
+  overflow: hidden !important
+  clip: rect(0 0 0 0) !important
+  white-space: nowrap !important
+  border: 0 !important
+
+*:focus-visible
+  outline: 2px solid $color-primary !important
+  outline-offset: 2px
+
+
+:is(input, textarea, select):focus-visible
+  outline: none !important
+  border-color: $color-primary !important
+
+.topic-card,
+.header-topic, 
+.header-topic a,
+.card-title,
+.message-card p,
+.message-text,
+.claim-topic h1, 
+.header-text h1,
+.relation-tag span,
+.footer-metadata p
+  overflow-wrap: anywhere
+  min-width: 0
+
+.topic-card .header-topic
+  display: -webkit-box
+  -webkit-line-clamp: 3
+  -webkit-box-orient: vertical
+  overflow: hidden
+
+.no-transitions,
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after
+  transition: none !important

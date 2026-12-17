@@ -1,0 +1,36 @@
+@use 'variables' as *
+
+=respond-to($breakpoint)
+  @media (max-width: $breakpoint)
+    @content
+
+=flex-center($direction: row)
+  display: flex
+  justify-content: center
+  align-items: center
+  flex-direction: $direction
+
+=sliding-btn($color: $color-primary, $thickness: 2px, $speed: 0.3s)
+  position: relative
+  text-decoration: none
+  padding-top: 5px
+  padding-bottom: 5px
+  &::after
+    content: ''
+    position: absolute
+    width: 100%
+    height: $thickness
+    bottom: 0
+    left:0
+    background-color: $color
+    transform: scaleX(0)
+    transform-origin: bottom right
+    transition: transform $speed ease-out
+
+  &:hover::after
+    transform: scaleX(1)
+    transform-origin: bottom left
+    
+=hover-transition($scope: all, $speed: 0.5s, $type: ease-out)
+  transition: $scope $speed $type
+

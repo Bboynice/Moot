@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Page not found - Moot{% endblock %}
+{% block content %}
+
+<section class="error-container">
+  <div class="error-header">
+    <h1>404</h1>
+    <h2>Page Not Found</h2>
+  </div>
+
+  <div class="claim-container">
+    <div class="claim-grid">
+      
+      <div class="column column-support">
+        <div class="column-header">
+          <h3 class="title support-title">Supporting Arguments</h3>
+          <button type="button" tabindex="-1" class="add-button support-button">+</button>
+        </div>
+
+        <article class="message-card">
+          <p>You could always return to the <a class="error-page-button" href="{{ url_for('home') }}">homepage</a>.</p>
+          <div class="message-meta"><span class="author">@Admin</span></div>
+        </article>
+        
+      </div>
+
+      <div class="column column-clarification">
+        <div class="column-header">
+          <h3 class="clarification-title">Clarifications</h3>
+          <button type="button" tabindex="-1" class="add-button clarification-button">+</button>
+        </div>
+        <article class="message-card">
+          <p>Maybe a next time!</p>
+          <div class="message-meta"><span class="author">@Admin</span></div>
+        </article>
+      </div>
+
+      <div class="column column-counter">
+        <div class="column-header">
+          <h3 class="title counter-title">Counterarguments</h3>
+          <button type="button" tabindex="-1" class="add-button counter-button">+</button>
+        </div>
+        <article class="message-card">
+          <p>Page doesn't exist.</p>
+          <div class="message-meta"><span class="author">@Admin</span></div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+{% endblock %}

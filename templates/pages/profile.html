@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ user.userName }} - Moot{% endblock %}
+{% block content %}
+
+<section class="account-container">
+  <div class="account-metadata">
+    <h1>{{user.userName}}</h1>
+    <p>Member since: {{user.creationTime | format_date}}</p>
+    <p>Last active: {{user.lastVisit | format_date}}</p>
+  </div>
+  <div class="account-statistic">
+    <div class="statistic topics"><h2>{{topics | length}}</h2>Topics</div>
+    <div class="statistic claims"><h2>{{claims | length}}</h2>Claims</div>
+    <div class="statistic replies"><h2>{{replies | length}}</h2>Replies</div>
+  </div>
+  <div class="account-activity-feed">
+    <div class="feed topics">
+      <div class="feed-mobile-header"><h2>{{topics | length}}</h2>Topics</div>
+      {% for topic in topics %}
+      <a class="feed-card" href="{{ url_for('get_topic_page', topic_id = topic.topicID) }}">
+        <article>
+          <p class="card-header">{{ topic.topicName }}</p>
+          <div class="card-meta">
+            <span>{{ topic.claim_count}} {{ 'claim' if topic.claim_count == 1 else 'Claims'}}</span>
+            <span>{{ topic.creationTime | format_date}}</span>
+          </div>
+        </article>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="feed claims">
+      <div class="feed-mobile-header"><h2>{{claims | length}}</h2>Claims</div>
+      {% for claim in claims %}
+      <a class="feed-card" href="{{ url_for('get_claim_page', claim_id = claim.claimID) }}">
+        <article>
+          <p class="card-header">{{ claim.text }}</p>
+          <div class="card-meta">
+            <span>{{ claim.replies_count}} {{ 'reply' if claim.replies_count == 1 else 'replies'}}</span>
+            <span>{{ claim.creationTime | format_date}}</span>
+          </div>
+        </article>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="feed replies">
+      <div class="feed-mobile-header"><h2>{{replies | length}}</h2>Replies</div>
+      {% for reply in replies %}
+      <a class="feed-card" href="{{ url_for('get_claim_page', claim_id = reply.claimID)}}?open_thread=true">
+        <article>
+          <p class="card-header">{{ reply.text }}</p>
+          <div class="card-meta">
+            <span>{{ reply.creationTime | format_date}}</span>
+          </div>
+        </article>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  
+
+</section>
+{% endblock %}

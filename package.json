@@ -1,0 +1,13 @@
+{
+  "name": "moot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Moot — a structured debate forum",
+  "scripts": {
+    "sass:build": "sass static/sass/main.sass static/css/main.css --style=compressed --no-source-map",
+    "sass:watch": "sass --watch static/sass/main.sass:static/css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

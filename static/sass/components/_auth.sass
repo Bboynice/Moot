@@ -1,0 +1,122 @@
+@use '../mixins' as *
+@use '../variables' as *
+@use 'sass:color'
+
+
+
+.auth-modal
+  margin: auto
+  padding: 0
+  border: none
+  background-color: transparent
+  &::backdrop
+    background-color: color-mix(in srgb, $bg-surface 40%, transparent)
+    backdrop-filter: blur(10px)
+.auth-container
+  width: 100%
+  height: 100%
+  +flex-center(column)
+  .auth-card
+    +flex-center(column)
+    position: relative
+    width: 100%
+    max-width: 400px
+    min-width: 380px
+    background-color: $bg-surface
+    color: $text-primary
+    border: $border-stack
+    border-radius: $radius-lg
+    padding: 20px
+    gap: 15px
+    overflow: hidden
+    h2
+      margin-bottom: 15px
+
+
+    .modal-close-button
+      +flex-center(row)
+      width: 20px
+      height: 20px
+      position: absolute
+      top: 10px
+      right: 10px
+      padding: 0
+      cursor: pointer
+      border: none
+      outline: none
+      background-color: transparent
+      border-radius: $radius-sm
+      z-index: 1000
+      +hover-transition(all, 0.3s, ease-in-out)
+      &::before, &::after
+        content: ''
+        position: absolute
+        width: 10px
+        height: 2px
+        background-color: $text-primary
+      &::before
+        transform: rotate(45deg)
+      &::after
+        transform: rotate(-45deg)
+      &:hover
+        background-color: color-mix(in srgb, $text-primary 10%, transparent)
+    form
+      +flex-center(column)
+      width: 100%
+      height: 100%
+      gap: 15px
+      input
+        all: unset
+        width: 100%
+        box-sizing: border-box
+        border-bottom: $border-stack
+        border-radius: none
+        padding: 10px 0
+        font-size: 1rem
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+        &:focus
+          outline: none
+          background-color: none
+          border-bottom-color: $color-primary
+          box-shadow: 0 10px 15px -10px rgba(74, 144, 226, 0.2)
+
+    .submit-button
+      +flex-center(row)
+      width: 100%
+      padding: 15px
+      background-color: $color-primary
+      color: $text-primary
+      font-weight: bold
+      border: $border-stack
+      border-radius: $radius-lg
+      cursor: pointer
+      +hover-transition(all, 0.3s, ease-in-out)
+      &:hover
+        background-color: color.adjust($color-primary, $lightness: -5%)
+
+    .autofill-button
+      +flex-center(row)
+      width: 100%
+      padding: 15px
+      background-color: $bg-canvas
+      color: $text-primary
+      font-size: $font-base
+      font-weight: bold
+      border: $border-stack
+      border-radius: $radius-lg
+      cursor: pointer
+      +hover-transition(all, 0.3s, ease-in-out)
+      &:hover
+        background-color: $button-hover
+        border-color: $color-primary
+    p
+      text-align: center
+      gap: 0.3em
+      width: 100%
+      margin-top: 15px
+      color: $text-primary
+      a
+        color: $color-primary
+        text-decoration: underline

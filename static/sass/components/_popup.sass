@@ -1,0 +1,60 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.popup-container
+  position: fixed
+  +flex-center(column)
+  bottom: 20px
+  right: 20px
+  z-index: 2000
+  gap: 10px
+  align-items: flex-end
+  justify-content: flex-end
+
+  .popup-toast
+    position: relative
+    width: 320px
+    height: auto
+    padding: 20px 10px
+    background-color: $bg-canvas
+    color: $text-primary
+    border: $border-stack
+    border-radius: $radius-lg
+    +hover-transition(all, 0.3s, ease-in-out)
+
+    &.type-success
+      border-color: $color-secondary
+    &.type-error
+      border-color: $color-opose
+
+  .popup-message
+    display: block
+    width: 100%
+
+  .popup-close-button
+    +flex-center(row)
+    position: absolute
+    width: 20px
+    height: 20px
+    top: 5px
+    right: 5px
+    cursor: pointer
+    outline: none
+    border: none
+    border-radius: $radius-sm
+    background-color: transparent
+    color: $text-primary
+    +hover-transition(all, 0.3s, ease-in-out)
+    &::before, &::after
+      content: ''
+      position: absolute
+      width: 10px
+      height: 2px
+      background-color: $text-primary
+    &::before
+      transform: rotate(45deg)
+    &::after
+      transform: rotate(-45deg)
+    &:hover 
+      background-color: $button-hover
+  

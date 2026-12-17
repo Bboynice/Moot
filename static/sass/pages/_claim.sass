@@ -1,0 +1,222 @@
+@use '../mixins' as *
+@use '../variables' as *
+
+.claim-container
+  +flex-center(column)
+  width: 100%
+  max-width: 1000px
+  margin: 0 auto
+  padding: 0 15px
+  height: auto
+  background-color: transparent
+  color: $text-primary
+  .claim-topic
+    +flex-center(column)
+    width: 100%
+    height: auto
+    background-color: $bg-surface
+    border: $border-stack
+    border-radius: $radius-lg
+    padding: 15px
+
+    h3
+      align-self: flex-start
+    .topic-meta
+      width: 100%
+      +flex-center(row)
+      justify-content: space-between
+      color: $text-muted
+
+
+  .message-card
+      +flex-center(column)
+      justify-content: flex-start
+      align-items: flex-start
+      width: 100%
+      height: auto
+      background-color: $bg-surface
+      border: $border-stack
+      border-radius: $radius-lg
+      padding: 20px
+      gap: 10px
+      +hover-transition(all, 0.3s, ease-in-out)
+      .message-meta
+        width: 100%
+        +flex-center(row)
+        justify-content: space-between
+        color: $text-muted
+        padding-bottom: 12px
+        border-bottom: 2px solid $border-color
+        gap: 10px
+      .meesage-reply
+        width: 100%
+        +flex-center(row)
+        justify-content: space-between
+        color: $text-muted
+
+        .reply-counter
+          +flex-center(row)
+          gap: 5px
+          color: $text-muted
+          cursor: pointer
+        
+        .reply-button
+          +flex-center(row)
+          text-decoration: none
+          cursor: pointer
+          padding: 5px
+          border-radius: $radius-sm
+          color: $text-muted
+          +hover-transition(all, 0.3s, ease-in-out)
+          cursor: pointer
+          &:hover
+            background-color: $button-hover
+            color: $text-primary
+
+  .claim-grid
+    display: grid
+    width: 100%
+    height: auto
+    justify-content: space-between
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 15px
+    padding: 15px 0px
+    +respond-to($tablet-point)
+      grid-template-columns: 1fr
+    +respond-to($mobile-point)
+      grid-template-columns: 1fr
+
+    
+
+
+    .column-header
+      +flex-center(row)
+      gap: 10px
+      align-items: center
+      width: 100%
+      height: auto
+      background-color: $bg-surface
+      border: 1px solid $border-color
+      border-radius: $radius-lg
+      padding: 20px
+      
+      .title
+        grid-column: 2
+        margin: 0
+        text-align: center
+
+      .support-title
+        color: var(--badge-supporting)
+      
+      .clarification-title
+        color: var(--badge-clarification)
+
+      .counter-title
+        color: var(--badge-counter)
+
+
+      .add-button
+        width: 30px
+        aspect-ratio: 1/1
+        +flex-center(column)
+        grid-column: 3
+        justify-self: flex-end
+        padding: 5px
+        border-radius: $radius-sm
+        border: none
+        color: #FFFFFF
+        +hover-transition(all, 0.3s, ease-in-out)
+        cursor: pointer
+        
+      .support-button
+        background-color: $btn-support
+        &:hover
+          filter: brightness(0.9)
+      .clarification-button
+        background-color: $btn-clarification
+        &:hover
+          filter: brightness(0.9)
+      .counter-button
+        background-color: $btn-counter
+        &:hover
+          filter: brightness(0.9)
+
+    .column
+      display: flex
+      align-items: flex-start
+      flex-direction: column
+      width: 100%
+      height: auto
+      gap: 15px
+      h3
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+
+      
+
+    
+
+    .column-support
+      .message-card
+        &:hover
+          border: 1px solid $color-secondary
+
+    .column-clarification
+      .message-card
+        &:hover
+          border: 1px solid $color-primary
+
+    .column-counter
+      .message-card
+        &:hover
+          border: 1px solid $color-opose
+
+  .no-replies
+    +flex-center(column)
+    background-color: $bg-surface
+    border: $border-stack
+    border-radius: $radius-sm
+
+.claim-topic-link
+  align-self: flex-start
+  color: $text-muted
+  font-size: $font-sm
+  &:hover
+    color: $text-primary
+
+.related-claims
+  width: 100%
+  margin-top: 10px
+  padding-top: 10px
+  border-top: $border-stack
+
+  h2
+    font-size: $font-base
+    margin: 0 0 8px
+  ul 
+    list-style: none
+    margin: 0 
+    padding: 0
+    display: flex
+    flex-direction: column
+    gap: 6px
+  li 
+    display: flex
+    align-items: center
+    gap: 8px
+    min-width: 0
+  a
+    color: $text-primary
+    overflow-wrap: anywhere
+  .relation-badge
+    flex-shrink: 0
+    padding: 2px 6px
+    border-radius: $radius-md
+    font-size: $font-sm
+  .type-opposed .relation-badge
+    color: var(--badge-counter)
+    background-color: rgba($color-opose, 0.1)
+  .type-equivalent .relation-badge
+    color: var(--badge-supporting)
+    background-color: rgba($color-secondary, 0.1)

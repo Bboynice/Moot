@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Moot{% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css')}}">   
+        <script>
+          const switchedTheme = localStorage.getItem('debate_theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', switchedTheme);
+        </script>
+    </head>
+    <body data-logged-in="{{ 'true' if session.get('username') else 'false'}}">
+        <header id="main-header">
+          <nav class="main-nav">
+            <ul class="nav-list">
+              <li><a href="{{ url_for('home')}}" class="nav-link">Moot</a></li>
+              <li><a href="{{ url_for('home')}}" class="nav-link">Explore</a></li>
+              <li><a href="{{ url_for('get_about_page')}}" class="nav-link">About</a></li>
+            </ul>
+            
+            <ul class="nav-list">
+              {% if session.get('username') %}
+              <li><a id="username" href="{{ url_for('get_profile_page')}}">{{ session['username'] }}</a></li>
+              <li><button type="button" id="logout-btn">Logout</button></li>
+              {% else %}
+              <li><button type="button" id="open-auth-modal-btn">Login/Register</button></li>
+              {% endif %}
+              <li class="theme-item">
+                <div class="theme-switcher-button">
+                  <button type="button" id="theme-light-button" class="theme-icon theme-light-button" aria-label="Switch to Light Theme">
+                    <svg class="icon-sun" width="1em" height="1em" aria-hidden="true">
+                      <use href="/static/assets/vectors/icons.svg#icon-sun"></use>
+                    </svg>
+                  </button>
+                  <button type="button" id="theme-dark-button" class="theme-icon theme-dark-button" aria-label="Switch to Dark Theme">
+                    <svg class="icon-moon" width="1em" height="1em" aria-hidden="true">
+                      <use href="/static/assets/vectors/icons.svg#icon-moon"></use>
+                    </svg>
+                  </button>
+                </div>
+              </li>
+              
+            </ul>
+          </nav>
+        </header>
+        <main>
+          {% block content %}
+          {% endblock %}
+        </main>
+        {% include 'components/_auth_modal.html' %}
+        {% include 'components/_popup.html' %}
+        
+        <script src="{{ url_for ('static', filename='js/utils.js') }}"></script>
+        <script src="{{ url_for ('static', filename='js/theme-switcher.js') }}"></script>
+        <script src="{{ url_for ('static', filename='js/main.js') }}"></script>
+        <script src="{{ url_for ('static', filename='js/modal.js') }}"></script>
+        <script src="{{ url_for ('static', filename='js/popup.js') }}"></script>
+        <script src="{{ url_for ('static', filename='js/auth.js') }}"></script>
+        
+    </body>
+</html>

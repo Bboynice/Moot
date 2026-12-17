@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ claim.text|truncate(50) }} - Moot{% endblock %}
+{% block content %}
+
+<section class="claim-container">
+  <div class="claim-topic">
+    <h1>{{claim.text}}</h1>
+    <div class="topic-meta"><span class="author">@{{claim.userName}}</span><span class="time">{{claim.creationTime | format_date}}</span></div>
+    <a class="claim-topic-link" href="{{ url_for('get_topic_page', topic_id=claim.topicID)}}">Topic: {{ claim.topicName}}</a>
+    {% if related_claims %}
+    <section class="related-claims" aria-labelledby="related-claims-title">
+      <h2 id="related-claims-title">Related claims</h2>
+      <ul>
+        {% for rel in related_claims %}
+        <li class="type-{{ rel.claimRelType | lower}}">
+          <span class="relation-badge">{{ rel.claimRelType }}</span>
+          <a href="{{ url_for('get_claim_page', claim_id=rel.claimID) }}">{{ rel.text }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+  <div class="claim-grid">
+    
+    <div class="column column-support">
+      <div class="column-header">
+        <h3 class="support-title">Supporting Arguments</h3>
+        <button class="add-button support-button" type="button" aria-label="Add a supporting argument" data-target-type="claim" data-target-id="{{claim.claimID}}" data-default-rel="Supporting Argument">+</button>
+      </div>
+      {% for reply in replies %}
+        {% if reply.claimReplyType == 'Supporting Argument' %}
+        <article class="message-card">
+          <p>{{reply.text}}</p>
+          <div class="message-meta"><span class="author">@{{reply.userName}}</span><span class="date">{{reply.creationTime | format_date}}</span></div>
+          <div class="meesage-reply">
+            <button type="button" class="reply-counter" title="View Replies" data-claim-id="{{ claim.claimID }}" data-reply-id="{{ reply.replyTextID }}">
+              <svg width="1em" height="1em" aria-hidden="true">
+                <use href="/static/assets/vectors/icons.svg#icon-message"></use>
+              </svg>
+              {{ reply.reply_count }} {{'reply' if reply.reply_count == 1 else 'replies'}}
+            </button>
+            <button type="button" class="reply-button" title="Reply to the message." data-claim-id="{{ claim.claimID }}" data-reply-id="{{ reply.replyTextID }}">
+              <svg width="1em" height="1em" aria-hidden="true">
+                <use href="/static/assets/vectors/icons.svg#icon-reply"></use>
+              </svg>
+            </button>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="column column-clarification">
+      <div class="column-header">
+        <h3 class="clarification-title">Clarifications</h3>
+        <button class="add-button clarification-button" type="button" aria-label="Add a clarification argument" data-target-type="claim" data-target-id="{{claim.claimID}}" data-default-rel="Clarification">+</button>
+      </div>
+      {% for reply in replies %}
+        {% if reply.claimReplyType == 'Clarification' %}
+        <article class="message-card">
+          <p>{{ reply.text }}</p>
+          <div class="message-meta"><span class="author">@{{reply.userName}}</span><span class="date">{{reply.creationTime | format_date}}</span></div>
+          <div class="meesage-reply">
+            <button type="button" class="reply-counter" title="View Replies" data-claim-id="{{ claim.claimID }}" data-reply-id="{{ reply.replyTextID }}">
+              <svg width="1em" height="1em" aria-hidden="true">
+                <use href="/static/assets/vectors/icons.svg#icon-message"></use>
+              </svg>
+              {{ reply.reply_count }} {{'reply' if reply.reply_count == 1 else 'replies'}}
+            </button>
+            <button type="button" class="reply-button" title="Reply to the message." data-claim-id="{{ claim.claimID }}" data-reply-id="{{ reply.replyTextID }}">
+              <svg width="1em" height="1em" aria-hidden="true">
+                <use href="/static/assets/vectors/icons.svg#icon-reply"></use>
+              </svg>
+            </button>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="column column-counter">
+      <div class="column-header">
+        <h3 class="counter-title">Counterarguments</h3>
+        <button class="add-button counter-button" type="button" aria-label="Add a counterargument" data-target-type="claim" data-target-id="{{claim.claimID}}" data-default-rel="Counterargument">+</button>
+      </div>
+
+      {% for reply in replies %}
+        {% if reply.claimReplyType == 'Counterargument' %}
+        <article class="message-card">
+          <p>{{ reply.text }}</p>
+          <div class="message-meta"><span class="author">@{{reply.userName}}</span><span class="date">{{reply.creationTime | format_date}}</span></div>
+          <div class="meesage-reply">
+            <button type="button" class="reply-counter" title="View Replies" data-claim-id="{{ claim.claimID }}" data-reply-id="{{ reply.replyTextID }}">
+              <svg width="1em" height="1em" aria-hidden="true">
+                <use href="/static/assets/vectors/icons.svg#icon-message"></use>
+              </svg>
+              {{ reply.reply_count }} {{'reply' if reply.reply_count == 1 else 'replies'}}
+            </button>
+            <button type="button" class="reply-button" title="Reply to the message." data-claim-id="{{ claim.claimID }}" data-reply-id="{{ reply.replyTextID }}">
+              <svg width="1em" height="1em" aria-hidden="true">
+                <use href="/static/assets/vectors/icons.svg#icon-reply"></use>
+              </svg>
+            </button>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+  {% if not replies %}
+    <article class="message-card no-replies">No replies! Be first to reply!</article>
+  {% endif %}
+</section>
+{% include 'components/_thread_modal.html' %}
+{% endblock %}

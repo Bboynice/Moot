@@ -1,0 +1,34 @@
+<dialog id="claim-modal" class="modal">
+  <div class="modal-header">
+    <p>Create a New Claim</p>
+  </div>
+  <form action="{{ url_for('create_claim') }}" method="POST" class="thread-composer">
+
+    <input type="hidden" name="topic_id" value="{{ topic.topicID }}">
+    <label for="claim-text-input" class="visually-hidden">Claim text</label>
+    <textarea id="claim-text-input" name="claim_text" class="composer-textarea" placeholder="Enter your claim..." required maxlength="500"></textarea>
+
+    {% if all_claims and all_claims|length > 0 %}
+    <div id="selected-relations-list" class="selected-relations-list"></div>
+    <label for="claim-relation-select">Relation to the target claim</label>
+    <select name="rel_type" id="claim-relation-select" class="composer-dropdown">
+      <option value="">No relation</option>
+      <option value="Opposed">Opposed</option>
+      <option value="Equivalent">Equivalent</option>
+    </select>
+
+    <label for="target-claim-select" class="visually-hidden">Target claim</label>
+    <select id="target-claim-select" class="composer-dropdown" style="display: none;">
+      <option value="">Select a claim relate to ...</option>
+      {% for c in all_claims %}
+      <option value="{{ c.claimID }}" data-claim-text="{{ c.text[:50]}}{% if c.text|length > 50 %}...{% endif %}">
+        Claim #{{c.claimID}}: {{ c.text[:60]}}{% if c.text|length > 60 %}...{% endif %}
+      </option>
+      {% endfor %}
+    </select>
+    {% endif %}
+
+    <button type="submit" class="composer-button">Create Claim</button>
+  </form>
+  <button type="button" class="modal-close-button" aria-label="Close Modal"></button>
+</dialog>

@@ -1,0 +1,11 @@
+<dialog id="topic-modal" class="modal">
+  <div class="modal-header">
+    <p>Create a New Topic</p>
+  </div>
+  <form action="{{ url_for('create_topic') }}" method="POST" class="thread-composer">
+    <label for="topic-name-input" class="visually-hidden">Topic title</label>
+    <input type="text" id="topic-name-input" name="topic_name" class="composer-textarea" placeholder="Enter topic title..." required maxlength="100">
+    <button type="submit" class="composer-button">Create Topic</button>
+  </form>
+  <button type="button" class="modal-close-button" aria-label="Close Modal"></button>
+</dialog>

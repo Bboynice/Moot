@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.topicName }} - Moot{% endblock %}
+{% block content %}
+
+<section class="topic-container">
+  <div class="container-topic-header">
+    <div class="header-text"><h1>{{topic.topicName}}</h1><button type="button" id="add-claim-button" class="add-claim-button open-claim-modal" data-relation-type="" data-target-claim-id="">Add claim +</button></div>
+    <div class="header-metadata">
+      <p>{{topic.userName}}</p>
+      <p>{{topic.creationTime | format_date}}</p>
+    </div>
+  </div>
+  {% if relationships %}
+  <details class="relationships">
+    <summary>Relationships between claims {{ relationships|length}}</summary>
+    <ul>
+      {% for rel in relationships%}
+      <li class="relationship type-{{ rel.claimRelType | lower}}">
+        <a href="{{ url_for('get_claim_page', claim_id=rel.firstID) }}">{{ rel.firstText }}</a>
+        <span class="relation-badge">{{ rel.claimRelType }}</span>
+        <a href="{{ url_for('get_claim_page', claim_id=rel.secondID) }}">{{ rel.secondText }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  
+  <div class="claim-cards" id="claims-list-container">
+    {% for claim in claims %}
+    <div class="mainclaim-card">
+      <h2 class="card-title"><a href="{{ url_for('get_claim_page', claim_id=claim.claimID )}}">{{claim.text}}</a></h2>
+      <div class="card-meta">
+        <div class="meta-container">
+          <p>Posted by: @{{claim.userName}}</p>
+          <p>{{claim.creationTime | format_date}}</p>
+        </div>
+        <button type="button" class="meta-button open-claim-modal" title="Add an opposed claim" data-relation-type="Opposed" data-target-claim-id="{{ claim.claimID }}">
+          <svg width="1em" height="1em" aria-hidden="true">
+            <use href="/static/assets/vectors/icons.svg#icon-opposed"></use>
+          </svg>
+        </button>
+        <button type="button" class="meta-button open-claim-modal" title="Add an equivalent claim" data-relation-type="Equivalent" data-target-claim-id="{{ claim.claimID }}">
+          <svg width="1em" height="1em" aria-hidden="true">
+            <use href="/static/assets/vectors/icons.svg#icon-equivalent"></use>
+          </svg>
+        </button>
+        <a class="meta-button" title="View a claim" aria-label="View claim" href="{{ url_for('get_claim_page', claim_id=claim.claimID)}}">
+          <svg width="1em" height="1em">
+            <use href="/static/assets/vectors/icons.svg#icon-stack"></use>
+          </svg>
+        </a>
+        
+      </div>
+    </div>
+    {% if claim.related_claims and claim.related_claims|length > 0 %}
+    <div class="subclaim-container">
+      {% for rel in claim.related_claims %}
+      <div class="subclaim-card type-{{ rel.claimRelType | lower }}">
+        <h2 class="card-title"><span class="relation-badge">{{ rel.claimRelType }}:</span><a href="{{ url_for('get_claim_page', claim_id=rel.claimID)}}">{{ rel.text }}</a></h2>
+        <div class="card-meta">
+          <div class="meta-container">
+            <p>Posted by: @{{rel.userName}}</p>
+            <p>{{rel.creationTime | format_date}}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {%else%}
+      <div class="zero-claims">
+        <p>No claims have been posted on this topic yet.</p>
+      </div>
+    {%endfor%}
+  </div>
+  {% if claims|length == 5 %}
+    <div class="load-more-container"><button id="load-more-claims-button" class="load-more-button" data-offset="5" data-topic-id="{{ topic.topicID }}">Load More Claims</button></div>
+  {% endif %}
+</section>
+{% include 'components/_claim_modal.html' %}
+{% endblock %}

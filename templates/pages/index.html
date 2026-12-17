@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Browse Topics - Moot{% endblock %}
+{% block content %}
+
+<section class="topics-container">
+  <div class="topic-header">
+    <h1>Browse Topics</h1>
+    <form class="topic-search-form" method="GET" action="{{ url_for('home') }}">
+      <label for="topic-search-input" class="visually-hidden">Search topics</label>
+      <input type="search" id="topic-search-input" class="topic-search-input" name="q" value="{{ q }}" placeholder="Search topics...">
+    </form>
+    <button type="button" id="add-topic-button" class="add-topic-button">Add topic +</button>
+  </div>
+
+  <div class="topic-grid" id="topic-list-container">
+    {% for topic in topics %}
+    <article class="topic-card">
+      <img src="{{url_for('static', filename='assets/images/default-banner.jpg')}}" alt="" class="card-banner">
+      <header class="card-header">
+        <h3 class="header-topic">
+          <a href="{{ url_for('get_topic_page', topic_id=topic.topicID)}}">{{topic.topicName}}</a>
+        </h3>
+      </header>
+      <footer class="card-footer">
+        <div class="footer-metadata">
+          <p>{{topic.userName}}</p>
+          <p>{{topic.creationTime | format_date}}</p>
+        </div>
+        <div class="footer-metrics">
+          <span>{{ topic.claim_text }}</span>
+        </div>
+      </footer>
+    </article>
+
+    {% else %}
+      <p>No topics have been posted yet.</p>
+    {% endfor %}
+  </div>
+  {% if topics|length == 12 %}
+  <div class="load-more-container"><button id="load-more-topics-button" class="load-more-button" data-offset="12">Load More Topics</button></div>
+  {% endif %}
+</section>
+{% include 'components/_topic_modal.html' %}
+{% endblock %}
